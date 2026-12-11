@@ -758,3 +758,18 @@ body.card-fullscreen .floating-exit-btn:hover {
 body.card-fullscreen .deck-toolbar {
   padding-right: 138px;
 }
+
+/* Always-accessible Show Filters button when Focus Mode hides the filter bar */
+body.focus-mode #exit-focus-btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+.deck-toolbar {
+  flex-wrap: wrap;
+  row-gap: 0.45rem;
+}
+
+.toolbar-right {
+  flex-wrap: wrap;
+}

@@ -48,6 +48,7 @@
     progressFill: document.getElementById('progress-fill'),
     shuffleBtn: document.getElementById('shuffle-btn'),
     focusBtn: document.getElementById('focus-btn'),
+    exitFocusBtn: document.getElementById('exit-focus-btn'),
     cardOnlyBtn: document.getElementById('card-only-btn'),
     floatingExitCardOnly: document.getElementById('floating-exit-card-only'),
     flashcard: document.getElementById('flashcard'),
@@ -364,6 +365,7 @@
     state.alpha = 'ALL';
     state.limit = 0;
     state.unmasteredOnly = false;
+    setFocusMode(false);
     el.searchInput.value = '';
     el.posFilter.value = 'ALL';
     updateSubFilterOptions();
@@ -453,11 +455,24 @@
 
     el.shuffleBtn.addEventListener('click', shuffleDeck);
 
+    function setFocusMode(active) {
+      state.focusMode = active;
+      document.body.classList.toggle('focus-mode', active);
+      el.focusBtn.textContent = active ? 'Show Filters' : 'Focus Mode';
+      if (el.exitFocusBtn) {
+        el.exitFocusBtn.classList.toggle('hidden', !active);
+      }
+    }
+
     el.focusBtn.addEventListener('click', () => {
-      state.focusMode = !state.focusMode;
-      document.body.classList.toggle('focus-mode', state.focusMode);
-      el.focusBtn.textContent = state.focusMode ? 'Show Filters' : 'Focus Mode';
+      setFocusMode(!state.focusMode);
     });
+
+    if (el.exitFocusBtn) {
+      el.exitFocusBtn.addEventListener('click', () => {
+        setFocusMode(false);
+      });
+    }
 
     function setCardOnly(active) {
       state.cardOnly = active;

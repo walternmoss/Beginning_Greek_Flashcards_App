@@ -1,10 +1,10 @@
-const CACHE_NAME = 'beginning-greek-v5';
+const CACHE_NAME = 'beginning-greek-v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './assets/css/style.css?v=5',
-  './assets/js/app.js?v=5',
+  './assets/css/style.css?v=6',
+  './assets/js/app.js?v=6',
   './assets/icons/icon.svg',
   './data/vocab.json'
 ];
@@ -27,7 +27,6 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-  // Network-first for HTML, CSS, and JS so updates propagate immediately; cache-first for vocab.json & icons
   const isCodeOrDoc =
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
