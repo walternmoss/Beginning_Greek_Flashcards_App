@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Beginning Ancient Greek — Flashcards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg" />
+  <meta name="theme-color" content="#243B53" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Greek Cards" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=1" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Beginning Ancient Greek</h1>
+        <p class="subtitle">Core 1,015-word vocabulary deck &middot; Clean flashcards &amp; quick lookup</p>
+      </div>
+      <div class="header-actions">
+        <div class="view-switch" role="tablist" aria-label="View mode">
+          <button type="button" id="tab-cards" class="seg-btn active" role="tab" aria-selected="true">Flashcards</button>
+          <button type="button" id="tab-list" class="seg-btn" role="tab" aria-selected="false">Word List</button>
+        </div>
+        <button type="button" id="theme-btn" class="btn btn-outline" title="Toggle light/dark mode">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter & Search Bar -->
+    <section class="filter-bar" aria-label="Deck filters">
+      <div class="filter-top">
+        <div class="search-box">
+          <input type="search" id="search-input" class="input" placeholder="Search Greek (with or without accents) or English..." aria-label="Search vocabulary" />
+          <button type="button" id="clear-search-btn" class="clear-x hidden" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="select-group">
+          <select id="pos-filter" class="select" aria-label="Part of speech">
+            <option value="ALL">All Parts of Speech (1,015)</option>
+          </select>
+
+          <select id="sub-filter" class="select" aria-label="Grammar pattern or gender">
+            <option value="ALL">All Forms / Genders</option>
+          </select>
+
+          <select id="alpha-filter" class="select" aria-label="Starting letter">
+            <option value="ALL">All Letters (Α–Ω)</option>
+          </select>
+
+          <select id="limit-filter" class="select" aria-label="Session size">
+            <option value="0">Full Filtered Deck</option>
+            <option value="15">15 Cards</option>
+            <option value="25">25 Cards</option>
+            <option value="50">50 Cards</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-bottom">
+        <div class="pill-toggles">
+          <button type="button" id="toggle-unmastered" class="chip" aria-pressed="false">Unmastered Only</button>
+          <button type="button" id="toggle-articles" class="chip active" aria-pressed="true" title="Show ὁ / ἡ / τό before nouns">Noun Articles (ὁ/ἡ/τό)</button>
+          <button type="button" id="toggle-forms" class="chip active" aria-pressed="true" title="Show genitive endings, adjective terminations, or principal parts">Forms &amp; Parts</button>
+        </div>
+
+        <div class="deck-stats">
+          <span id="deck-count" class="stat-badge">1,015 cards</span>
+          <span id="mastered-count" class="stat-badge stat-good">0 mastered</span>
+          <button type="button" id="reset-filters-btn" class="btn-link">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="empty-state hidden">
+      <h2>No words match those filters</h2>
+      <p>Try clearing your search or switching back to all parts of speech.</p>
+      <button type="button" id="empty-reset-btn" class="btn btn-primary">Show All 1,015 Words</button>
+    </section>
+
+    <!-- Flashcard Mode -->
+    <section id="cards-view" class="cards-section">
+      <div class="deck-toolbar">
+        <div class="toolbar-left">
+          <label for="direction-select" class="label-inline">Front:</label>
+          <select id="direction-select" class="select select-sm">
+            <option value="grk-to-eng">Greek &rarr; English</option>
+            <option value="eng-to-grk">English &rarr; Greek</option>
+            <option value="grk-to-forms">Greek &rarr; Forms &amp; Meaning</option>
+          </select>
+        </div>
+
+        <div class="toolbar-center">
+          <span id="progress-label" class="progress-text">1 / 1,015</span>
+        </div>
+
+        <div class="toolbar-right">
+          <button type="button" id="shuffle-btn" class="btn btn-sm btn-outline">Shuffle</button>
+          <button type="button" id="focus-btn" class="btn btn-sm btn-outline" title="Hide filters for distraction-free study">Focus Mode</button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Flashcard. Click or press Space to flip.">
+        <div class="flashcard-inner">
+          <!-- FRONT -->
+          <div class="card-face card-front">
+            <div class="card-meta-top">
+              <span id="front-pos-badge" class="badge">Noun &middot; 1st Declension</span>
+              <span id="front-status-badge" class="badge badge-muted">New</span>
+            </div>
+            <div class="card-body-center">
+              <div id="front-main" class="front-word">ἀγαθοποιΐα</div>
+              <div id="front-sub" class="front-sub">-ας (f.)</div>
+            </div>
+            <div class="card-footer-hint">
+              Tap card or press <kbd>Space</kbd> to flip &middot; <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> to move
+            </div>
+          </div>
+
+          <!-- BACK -->
+          <div class="card-face card-back">
+            <div class="card-meta-top">
+              <span id="back-pos-badge" class="badge">Noun &middot; 1st Declension</span>
+              <span id="back-id-badge" class="badge badge-muted">#1</span>
+            </div>
+            <div class="card-body-center">
+              <div id="back-greek" class="back-greek">ἡ ἀγαθοποιΐα</div>
+              <div id="back-forms" class="back-forms">-ας (f.)</div>
+              <div class="divider"></div>
+              <div id="back-english" class="back-english">act of kindness</div>
+            </div>
+            <div class="card-footer-hint">
+              Rate recall below or press <kbd>1</kbd> &middot; <kbd>2</kbd> &middot; <kbd>3</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button type="button" id="prev-btn" class="btn">&larr; Prev</button>
+
+        <div class="rating-group" role="group" aria-label="Mark recall">
+          <button type="button" id="rate-again" class="btn btn-again" title="Shortcut: 1">1 &middot; Study Again</button>
+          <button type="button" id="rate-good" class="btn btn-good" title="Shortcut: 2">2 &middot; Got It</button>
+          <button type="button" id="rate-mastered" class="btn btn-mastered" title="Shortcut: 3">3 &middot; Mastered</button>
+        </div>
+
+        <button type="button" id="next-btn" class="btn">Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Word List / Lookup Mode -->
+    <section id="list-view" class="list-section hidden">
+      <div class="table-wrap">
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Greek Lemma</th>
+              <th>Forms / Principal Parts</th>
+              <th>Part of Speech</th>
+              <th>English Meaning</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
