@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2" />
 </head>
 <body>
   <header class="app-header">
@@ -106,6 +106,7 @@
         <div class="toolbar-right">
           <button type="button" id="shuffle-btn" class="btn btn-sm btn-outline">Shuffle</button>
           <button type="button" id="focus-btn" class="btn btn-sm btn-outline" title="Hide filters for distraction-free study">Focus Mode</button>
+          <button type="button" id="fullscreen-btn" class="btn btn-sm btn-primary" title="Expand card to fill phone screen">Phone Fullscreen</button>
         </div>
       </div>
 
@@ -160,6 +161,8 @@
 
         <button type="button" id="next-btn" class="btn">Next &rarr;</button>
       </div>
+
+      <button type="button" id="exit-fullscreen-btn" class="exit-fullscreen-btn hidden" aria-label="Exit fullscreen card mode">Exit Fullscreen</button>
     </section>
 
     <!-- Word List / Lookup Mode -->
@@ -182,6 +185,6 @@
     </section>
   </main>
 
-  <script src="assets/js/app.js?v=1"></script>
+  <script src="assets/js/app.js?v=2"></script>
 </body>
 </html>
