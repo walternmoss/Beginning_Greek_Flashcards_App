@@ -19,7 +19,7 @@
     showForms: true,
     direction: 'grk-to-eng',
     focusMode: false,
-    cardFullscreen: false
+    cardOnly: false
   };
 
   // DOM refs
@@ -48,8 +48,7 @@
     progressFill: document.getElementById('progress-fill'),
     shuffleBtn: document.getElementById('shuffle-btn'),
     focusBtn: document.getElementById('focus-btn'),
-    fullscreenBtn: document.getElementById('fullscreen-btn'),
-    exitFullscreenBtn: document.getElementById('exit-fullscreen-btn'),
+    cardOnlyBtn: document.getElementById('card-only-btn'),
     flashcard: document.getElementById('flashcard'),
     frontPosBadge: document.getElementById('front-pos-badge'),
     frontStatusBadge: document.getElementById('front-status-badge'),
@@ -459,32 +458,14 @@
       el.focusBtn.textContent = state.focusMode ? 'Show Filters' : 'Focus Mode';
     });
 
-    function setCardFullscreen(active) {
-      state.cardFullscreen = active;
+    function setCardOnly(active) {
+      state.cardOnly = active;
       document.body.classList.toggle('card-fullscreen', active);
-      el.exitFullscreenBtn.classList.toggle('hidden', !active);
-      el.fullscreenBtn.textContent = active ? 'Exit Fullscreen' : 'Phone Fullscreen';
-      if (!active && document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-      }
+      el.cardOnlyBtn.textContent = active ? 'Exit Card Only' : 'Card Only';
     }
 
-    el.fullscreenBtn.addEventListener('click', () => {
-      const next = !state.cardFullscreen;
-      setCardFullscreen(next);
-      if (next && el.cardsView.requestFullscreen && window.innerWidth <= 768) {
-        el.cardsView.requestFullscreen().catch(() => {});
-      }
-    });
-
-    el.exitFullscreenBtn.addEventListener('click', () => {
-      setCardFullscreen(false);
-    });
-
-    document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement && state.cardFullscreen && window.innerWidth <= 768) {
-        setCardFullscreen(false);
-      }
+    el.cardOnlyBtn.addEventListener('click', () => {
+      setCardOnly(!state.cardOnly);
     });
 
     let suppressNextClick = false;
@@ -520,8 +501,8 @@
       if (document.activeElement === el.searchInput) return;
       if (state.view !== 'cards' || !filteredDeck.length) return;
 
-      if (e.key === 'Escape' && state.cardFullscreen) {
-        setCardFullscreen(false);
+      if (e.key === 'Escape' && state.cardOnly) {
+        setCardOnly(false);
         return;
       }
 
@@ -541,55 +522,32 @@
       }
     });
 
-    // Touch swipe on flashcard with live horizontal drag feedback
+    // Clean horizontal swipe navigation (works alongside Prev/Next buttons and arrow keys)
     let touchStartX = 0;
     let touchStartY = 0;
-    let currentDx = 0;
-    let isHorizontalSwipe = false;
 
     el.flashcard.addEventListener('touchstart', e => {
-      const t = e.changedTouches[0];
-      touchStartX = t.clientX;
-      touchStartY = t.clientY;
-      currentDx = 0;
-      isHorizontalSwipe = false;
-      el.flashcard.classList.add('swiping');
-      el.flashcard.classList.remove('swipe-left', 'swipe-right');
-    }, { passive: true });
-
-    el.flashcard.addEventListener('touchmove', e => {
-      const t = e.changedTouches[0];
-      const dx = t.clientX - touchStartX;
-      const dy = t.clientY - touchStartY;
-      if (!isHorizontalSwipe && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        isHorizontalSwipe = true;
-      }
-      if (isHorizontalSwipe) {
-        currentDx = dx;
-        const clamped = Math.max(-110, Math.min(110, dx));
-        const tilt = clamped * 0.04;
-        el.flashcard.style.transform = `translateX(${clamped}px) rotate(${tilt}deg)`;
-      }
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
     }, { passive: true });
 
     el.flashcard.addEventListener('touchend', e => {
-      const t = e.changedTouches[0];
-      const dx = currentDx || (t.clientX - touchStartX);
-      el.flashcard.classList.remove('swiping');
-      el.flashcard.style.transform = '';
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
 
-      if (isHorizontalSwipe && Math.abs(dx) > 48) {
+      // Require clear horizontal intent (> 45px and noticeably wider than vertical scroll)
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
         suppressNextClick = true;
-        setTimeout(() => { suppressNextClick = false; }, 60);
+        setTimeout(() => { suppressNextClick = false; }, 120);
         const dir = dx < 0 ? 1 : -1;
-        el.flashcard.classList.add(dir > 0 ? 'swipe-left' : 'swipe-right');
-        setTimeout(() => {
-          el.flashcard.classList.remove('swipe-left', 'swipe-right');
-          stepCard(dir);
-        }, 120);
+        const animClass = dir > 0 ? 'swipe-slide-left' : 'swipe-slide-right';
+        el.flashcard.classList.remove('swipe-slide-left', 'swipe-slide-right');
+        void el.flashcard.offsetWidth;
+        el.flashcard.classList.add(animClass);
+        stepCard(dir);
       }
-      currentDx = 0;
-      isHorizontalSwipe = false;
     }, { passive: true });
   }
 

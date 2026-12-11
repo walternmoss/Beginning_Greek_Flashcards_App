@@ -592,25 +592,7 @@ kbd {
   padding: 2.5rem 1.5rem;
 }
 
-/* Swipe visual feedback */
-.flashcard {
-  touch-action: pan-y;
-  transition: transform 0.18s ease, opacity 0.18s ease;
-}
 
-.flashcard.swiping {
-  transition: none;
-}
-
-.flashcard.swipe-left {
-  transform: translateX(-36px) rotate(-2deg);
-  opacity: 0.72;
-}
-
-.flashcard.swipe-right {
-  transform: translateX(36px) rotate(2deg);
-  opacity: 0.72;
-}
 
 /* Phone / Mobile Fullscreen Card Mode */
 body.card-fullscreen {
@@ -619,7 +601,6 @@ body.card-fullscreen {
 
 body.card-fullscreen .app-header,
 body.card-fullscreen .filter-bar,
-body.card-fullscreen .deck-toolbar,
 body.card-fullscreen .progress-track {
   display: none !important;
 }
@@ -696,4 +677,44 @@ body.card-fullscreen .controls-bar {
 .exit-fullscreen-btn:hover {
   color: var(--text);
   background: var(--surface-alt);
+}
+
+@media (max-width: 600px) {
+  .deck-toolbar {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+  .toolbar-center {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+  .card-only-toggle-btn {
+    padding: 0.35rem 0.65rem;
+  }
+}
+
+/* Clean touch swipe support */
+.flashcard {
+  touch-action: pan-y;
+}
+
+.flashcard.swipe-slide-left .flashcard-inner {
+  animation: swipeSlideLeft 0.16s ease-out;
+}
+
+.flashcard.swipe-slide-right .flashcard-inner {
+  animation: swipeSlideRight 0.16s ease-out;
+}
+
+@keyframes swipeSlideLeft {
+  0% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(-22px); opacity: 0.65; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes swipeSlideRight {
+  0% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(22px); opacity: 0.65; }
+  100% { transform: translateX(0); opacity: 1; }
 }

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'beginning-greek-v2';
+const CACHE_NAME = 'beginning-greek-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './assets/css/style.css?v=2',
-  './assets/js/app.js?v=2',
+  './assets/css/style.css?v=4',
+  './assets/js/app.js?v=4',
   './assets/icons/icon.svg',
   './data/vocab.json'
 ];
