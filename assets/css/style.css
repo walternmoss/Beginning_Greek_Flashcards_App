@@ -718,3 +718,43 @@ body.card-fullscreen .controls-bar {
   50% { transform: translateX(22px); opacity: 0.65; }
   100% { transform: translateX(0); opacity: 1; }
 }
+
+/* Always-visible floating exit button in Card Only mode */
+body.card-fullscreen .deck-toolbar {
+  display: flex !important;
+  position: relative;
+  z-index: 20;
+}
+
+.floating-exit-btn {
+  display: none;
+}
+
+body.card-fullscreen .floating-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top, 12px));
+  right: 14px;
+  z-index: 9999;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+body.card-fullscreen .floating-exit-btn:hover {
+  background: var(--surface-alt);
+}
+
+/* Give the top toolbar slight right clearance in fullscreen so it never overlaps the floating exit pill on narrow phones */
+body.card-fullscreen .deck-toolbar {
+  padding-right: 138px;
+}

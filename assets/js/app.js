@@ -49,6 +49,7 @@
     shuffleBtn: document.getElementById('shuffle-btn'),
     focusBtn: document.getElementById('focus-btn'),
     cardOnlyBtn: document.getElementById('card-only-btn'),
+    floatingExitCardOnly: document.getElementById('floating-exit-card-only'),
     flashcard: document.getElementById('flashcard'),
     frontPosBadge: document.getElementById('front-pos-badge'),
     frontStatusBadge: document.getElementById('front-status-badge'),
@@ -462,11 +463,20 @@
       state.cardOnly = active;
       document.body.classList.toggle('card-fullscreen', active);
       el.cardOnlyBtn.textContent = active ? 'Exit Card Only' : 'Card Only';
+      if (el.floatingExitCardOnly) {
+        el.floatingExitCardOnly.classList.toggle('hidden', !active);
+      }
     }
 
     el.cardOnlyBtn.addEventListener('click', () => {
       setCardOnly(!state.cardOnly);
     });
+
+    if (el.floatingExitCardOnly) {
+      el.floatingExitCardOnly.addEventListener('click', () => {
+        setCardOnly(false);
+      });
+    }
 
     let suppressNextClick = false;
     el.flashcard.addEventListener('click', () => {
@@ -562,7 +572,16 @@
     applyFilters(false);
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then(reg => reg.update().catch(() => {}))
+        .catch(() => {});
     }
   }
 
