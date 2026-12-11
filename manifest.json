@@ -1,16 +1,23 @@
 {
-  "name": "Beginning Ancient Greek Flashcards",
+  "name": "Beginning Ancient Greek — Flashcards",
   "short_name": "Greek Cards",
-  "description": "Clean, offline-capable flashcard and vocabulary lookup app for Beginning Ancient Greek (1,015 core words).",
-  "start_url": "./index.html",
+  "description": "Core 1,015-word Ancient Greek vocabulary flashcards and lookup",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f6f8fa",
   "theme_color": "#243b53",
   "icons": [
     {
-      "src": "assets/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

@@ -1,11 +1,13 @@
-const CACHE_NAME = 'beginning-greek-v6';
+const CACHE_NAME = 'beginning-greek-v7';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './assets/css/style.css?v=6',
-  './assets/js/app.js?v=6',
-  './assets/icons/icon.svg',
+  './assets/css/style.css?v=7',
+  './assets/js/app.js?v=7',
+  './assets/icons/apple-touch-icon.png',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
   './data/vocab.json'
 ];
 
